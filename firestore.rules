@@ -1,0 +1,57 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Helper function to check if user is logged in
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    // Default deny all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Facilities collection and subcollections
+    match /facilities/{facilityId} {
+      allow read: if isSignedIn();
+      allow write: if isSignedIn() && isValidId(facilityId);
+
+      match /stock_reports/{reportId} {
+        allow read: if isSignedIn();
+        allow write: if isSignedIn() && isValidId(reportId);
+      }
+
+      match /footfall/{footfallId} {
+        allow read: if isSignedIn();
+        allow write: if isSignedIn() && isValidId(reportId);
+      }
+
+      match /attendance/{attendanceId} {
+        allow read: if isSignedIn();
+        allow write: if isSignedIn() && isValidId(attendanceId);
+      }
+
+      match /beds/{bedsId} {
+        allow read: if isSignedIn();
+        allow write: if isSignedIn() && isValidId(bedsId);
+      }
+
+      match /forecasts/{forecastId} {
+        allow read: if isSignedIn();
+        allow write: if isSignedIn() && isValidId(forecastId);
+      }
+    }
+
+    // Recommendations collection
+    match /recommendations/{recId} {
+      allow read: if isSignedIn();
+      allow write: if isSignedIn() && isValidId(recId);
+    }
+  }
+}
+

@@ -1,0 +1,62 @@
+{
+  "entities": {
+    "facilities": {
+      "fields": {
+        "name": { "type": "string" },
+        "type": { "type": "string" },
+        "district": { "type": "string" },
+        "lat": { "type": "number" },
+        "lng": { "type": "number" },
+        "phone_number": { "type": "string" }
+      },
+      "subcollections": {
+        "stock_reports": {
+          "fields": {
+            "medicine_name": { "type": "string" },
+            "quantity": { "type": "number" },
+            "reported_at": { "type": "string" },
+            "reported_by": { "type": "string" }
+          }
+        },
+        "footfall": {
+          "fields": {
+            "patient_count": { "type": "number" },
+            "date": { "type": "string" }
+          }
+        },
+        "attendance": {
+          "fields": {
+            "doctor_id": { "type": "string" },
+            "present": { "type": "boolean" },
+            "date": { "type": "string" }
+          }
+        },
+        "beds": {
+          "fields": {
+            "total_beds": { "type": "number" },
+            "occupied_beds": { "type": "number" },
+            "date": { "type": "string" }
+          }
+        },
+        "forecasts": {
+          "fields": {
+            "days_to_stockout": { "type": "number" },
+            "confidence": { "type": "number" },
+            "generated_at": { "type": "string" }
+          }
+        }
+      }
+    },
+    "recommendations": {
+      "fields": {
+        "from_facility": { "type": "string" },
+        "to_facility": { "type": "string" },
+        "medicine_name": { "type": "string" },
+        "quantity": { "type": "number" },
+        "reasoning_text": { "type": "string" },
+        "status": { "type": "string" },
+        "generated_at": { "type": "string" }
+      }
+    }
+  }
+}

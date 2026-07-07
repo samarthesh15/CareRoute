@@ -1,0 +1,6 @@
+{
+  "name": "CareRoute",
+  "description": "An AI-driven health center and supply chain management system for PHCs and CHCs, addressing stock-outs, doctor attendance, bed availability, footfall, and test kit shortages.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
