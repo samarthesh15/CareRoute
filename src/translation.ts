@@ -24,6 +24,10 @@ export const UI_DICTIONARY: { [key: string]: { en: string; hi: string } } = {
     en: "WhatsApp Sandbox",
     hi: "व्हाट्सएप सैंडबॉक्स"
   },
+  "Product Brief & Spec": {
+    en: "Product Brief & Spec",
+    hi: "उत्पाद विवरण और पीडीएफ"
+  },
   "Command Center": {
     en: "Command Center",
     hi: "कमांड सेंटर"

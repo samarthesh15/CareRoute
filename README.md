@@ -1,36 +1,57 @@
 # CareRoute Central
 
-CareRoute Central is a real-time command center optimizing medical supply chains, bed availability, and doctor attendance across Palghar District’s rural healthcare networks. 
+CareRoute Central is an offline-capable, real-time healthcare logistics command center. It optimizes medical stock-outs, bed counts, and doctor presence across Palghar District's rural healthcare network.
 
 ---
 
-## ⚡ Core Pillars
+## 🚀 Key Modules & Capabilities
 
-### 1. Low-Connectivity WhatsApp Intake
-* **The Problem:** Remote clinics lack reliable internet access to update central inventories.
-* **The Solution:** A simulated offline WhatsApp menu bot. Healthcare workers submit numerical forms via basic SMS/text protocols to instantaneously update active stocks, doctor presence, and vacant beds.
+1. **Low-Connectivity Intake (WhatsApp Sim)**
+   - Simulates offline-first telemetry reporting.
+   - Remote workers submit inventory, attendance, and capacity numbers via interactive SMS/WhatsApp numerical menus, bypassing the need for stable internet connectivity.
 
-### 2. Predictive Stock Forecasting
-* **Real-time Consumption Tracking:** Uses a mathematical exponential smoothing model to dynamically calculate daily consumption velocities.
-* **Depletion Warnings:** Projects exact **Days to Stockout** with categorized confidence levels (**Low**, **Medium**, **High**) to warn coordinators up to 30 days in advance.
+2. **Predictive AI Stock Forecasting**
+   - Applies Exponential Smoothing (SES) models on historical and active daily consumption rates.
+   - Accurately forecasts "Days to Stockout" and flags system-wide imminent shortages with Low, Medium, or High confidence.
 
-### 3. Geospatial AI Redistribution
-* **Intelligent Balancing:** Connects surplus facilities with critically undersupplied clinics.
-* **Gemini Reasoning:** A secure server-side Gemini decision-engine weighs logistical distances, stock depletion rates, and urgency to generate direct transfer recommendations with clear, plain-language administrative justifications.
+3. **Geospatial AI Redistribution**
+   - Implements automated, proximity-aware inventory balance.
+   - Utilizes Google Gemini to analyze distances, stock rates, and local needs, recommending target-optimized stock transfers accompanied by clear clinical justifications.
 
----
-
-## 🛠️ Tech Stack
-
-* **Frontend:** React 18, Vite, Tailwind CSS, Lucide Icons, Recharts (dynamic visual analytics)
-* **Backend:** Node.js, Express (with bundled production-ready CJS builds)
-* **Database & Auth:** Firebase Firestore (live synchronization) & Firebase Authentication
-* **AI Engine:** `@google/genai` (Server-side Gemini proxy integration)
-* **Accessibility:** Built-in English & Hindi bilingual support, advanced inventory search, risk filtering, and semantic HTML structure.
+4. **Command Center Overview**
+   - Real-time geospatial charts, key operational indicators, and bilingual toggle support (English / Hindi).
 
 ---
 
-## 🔒 Security Configuration
-The database enforces strict **deny-by-default** security rules:
-* Only authenticated personnel can view clinic statistics or file reports.
-* Strict input validation restricts write capabilities to verified document paths and identifiers.
+## 🛠️ Stack & Architecture
+
+- **Frontend**: React (Vite, TypeScript, Tailwind CSS, Lucide Icons, Recharts)
+- **Backend Server**: Express (TypeScript, bundled via esbuild)
+- **Database & Auth**: Firebase Firestore & Firebase Auth
+- **AI Core**: Google GenAI SDK (Gemini Flash)
+
+---
+
+## 📦 Local Development
+
+1. **Install Dependencies**:
+   ```bash
+   npm install
+   ```
+
+2. **Configure Environment**:
+   Duplicate `.env.example` to `.env` and configure your API credentials:
+   ```env
+   GEMINI_API_KEY=your_gemini_api_key_here
+   ```
+
+3. **Run Dev Server**:
+   ```bash
+   npm run dev
+   ```
+
+4. **Build & Start for Production**:
+   ```bash
+   npm run build
+   npm run start
+   ```

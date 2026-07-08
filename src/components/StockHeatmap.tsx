@@ -25,7 +25,7 @@ export default function StockHeatmap({ stats, loading, lang }: StockHeatmapProps
   };
 
   return (
-    <div className="p-8 space-y-8 overflow-y-auto h-full max-w-7xl mx-auto text-slate-800 font-sans">
+    <div className="p-4 md:p-8 space-y-6 md:space-y-8 overflow-y-auto h-full max-w-7xl mx-auto text-slate-800 font-sans">
       
       {/* Header */}
       <div>

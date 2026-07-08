@@ -55,7 +55,7 @@ export default function DashboardOverview({ stats, loading, onNavigate, lang }: 
   ];
 
   return (
-    <div className="p-8 space-y-8 overflow-y-auto h-full max-w-7xl mx-auto text-slate-800">
+    <div className="p-4 md:p-8 space-y-6 md:space-y-8 overflow-y-auto h-full max-w-7xl mx-auto text-slate-800">
       
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
